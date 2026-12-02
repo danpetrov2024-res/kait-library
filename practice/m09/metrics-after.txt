@@ -1,5 +1,5 @@
 ﻿================================================
-  NLOC    CCN   token  PARAM  length  location  
+  NLOC    CCN   token  PARAM  length  location
 ------------------------------------------------
       97     21    598      1     109 LoanService::issue@12-120@src/LoanService.php
       24      4    133      1      27 LoanService::returnBook@125-151@src/LoanService.php
@@ -16,7 +16,7 @@ NLOC    Avg.NLOC  AvgCCN  Avg.token  function_cnt    file
 ===========================================================================================================
 !!!! Warnings (cyclomatic_complexity > 15 or length > 1000 or nloc > 1000000 or parameter_count > 100) !!!!
 ================================================
-  NLOC    CCN   token  PARAM  length  location  
+  NLOC    CCN   token  PARAM  length  location
 ------------------------------------------------
       97     21    598      1     109 LoanService::issue@12-120@src/LoanService.php
 ==========================================================================================

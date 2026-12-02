@@ -1,0 +1,13 @@
+﻿
+FILE: C:\xampp\htdocs\kait-library-m09-before\src\LoanService.php
+--------------------------------------------------------------------------------
+FOUND 2 ERRORS AFFECTING 2 LINES
+--------------------------------------------------------------------------------
+ 1 | ERROR | [x] End of line character is invalid; expected "\n" but found
+   |       |     "\r\n"
+ 6 | ERROR | [ ] Each class must be in a namespace of at least one level (a
+   |       |     top-level vendor name)
+--------------------------------------------------------------------------------
+PHPCBF CAN FIX THE 1 MARKED SNIFF VIOLATIONS AUTOMATICALLY
+--------------------------------------------------------------------------------
+
