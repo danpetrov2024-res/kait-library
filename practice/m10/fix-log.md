@@ -2,7 +2,7 @@
 
 Проект: https://github.com/danpetrov2024-res/kait-library  
 Основа: ветка `practice/m09`, SHA `3a8e0788bebfcacf90cf6bb5b9fc3eaeef623ae2` (проверен 03.12.2026).  
-Связанное замечание М09: https://github.com/danpetrov2024-res/kait-library/issues/6. Issue касается сложности LoanService, а не найденного дефекта должников; отдельный Issue для него ещё требуется.
+Связанное замечание М09: #6. Для дефекта расчёта штрафа создан отдельный Issue #9. Исправления представлены в Pull Request #8.
 
 ## 1. Функциональный дефект: сумма штрафа
 
