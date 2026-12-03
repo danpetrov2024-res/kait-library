@@ -135,13 +135,7 @@ class LoanService
             return ['ok' => false, 'message' => 'Книга уже возвращена'];
         }
 
-        $fine = 0;
-        $today = strtotime(date('Y-m-d'));
-        $due = strtotime($loan['due_at']);
-        if ($today > $due && $loan['category'] == 'student') {
-            $daysLate = floor(($today - $due) / 86400);
-            $fine = $daysLate * FINE_PER_DAY;
-        }
+        $fine = self::calculateReturnFine($loan);
 
         Database::execute(
             'UPDATE loans SET returned_at = ?, fine = ? WHERE id = ?',
@@ -149,13 +143,28 @@ class LoanService
         );
         Database::execute("UPDATE copies SET status = 'available' WHERE id = ?", [$loan['copy_id']]);
 
-        $msg = 'Книга принята';
+        $message = 'Книга принята';
         if ($fine > 0) {
-            $msg .= '. Штраф: ' . $fine . ' руб.';
+            $message .= '. Штраф: ' . $fine . ' руб.';
         }
-        return ['ok' => true, 'message' => $msg, 'fine' => $fine];
+        return ['ok' => true, 'message' => $message, 'fine' => $fine];
     }
+    /**
+     * Рассчитать штраф за просрочку возврата книги.
+     */
+    private static function calculateReturnFine($loan)
+    {
+        $fine = 0;
+        $today = strtotime(date('Y-m-d'));
+        $due = strtotime($loan['due_at']);
 
+        if ($today > $due && $loan['category'] == 'student') {
+            $daysLate = floor(($today - $due) / 86400);
+            $fine = $daysLate * FINE_PER_DAY;
+        }
+
+        return $fine;
+    }
     public static function reserve($bookId, $userId)
     {
         $exists = Database::fetchOne(

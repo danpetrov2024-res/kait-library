@@ -1,0 +1,8 @@
+﻿
+FILE: C:\xampp\htdocs\kait-library\src\LoanService.php
+--------------------------------------------------------------------------------
+FOUND 1 ERROR AFFECTING 1 LINE
+--------------------------------------------------------------------------------
+ 6 | ERROR | Each class must be in a namespace of at least one level (a
+   |       | top-level vendor name)
+--------------------------------------------------------------------------------
