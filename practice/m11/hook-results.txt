@@ -1,0 +1,8 @@
+remote: M11 pre-receive (/workspace/scratch/bd44ad89002b/pp03-m11.SUMdjh/server.git): hook allows refs/heads/work
+To ../server.git
+ * [new branch]      HEAD -> work
+remote: M11 pre-receive (/workspace/scratch/bd44ad89002b/pp03-m11.SUMdjh/server.git): update rejected for refs/heads/main
+To ../server.git
+ ! [remote rejected] HEAD -> main (pre-receive hook declined)
+error: failed to push some refs to '../server.git'
+PASS: work matches client HEAD; main stayed at 25aa78dcf6316b8ebc4021c8d5c9652ddf8f9e45 (push exit 1)
