@@ -19,10 +19,21 @@ try {
         } else {
             file_put_contents($envPath, $case['content']);
         }
-        $command = escapeshellarg(PHP_BINARY) . ' -r ' . escapeshellarg(
-            'require ' . var_export($root . '/config/config.php', true) . '; echo APP_DEBUG ? "on" : "off";'
-        );
-        exec($command, $output, $status);
+        $code = 'require ' . var_export($root . '/config/config.php', true)
+            . '; echo APP_DEBUG ? "on" : "off";';
+        $process = proc_open([PHP_BINARY, '-r', $code],
+            [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes);
+        if (!is_resource($process)) {
+            throw new RuntimeException('Cannot start PHP subprocess');
+        }
+        $output = [stream_get_contents($pipes[1])];
+        $errors = stream_get_contents($pipes[2]);
+        fclose($pipes[1]);
+        fclose($pipes[2]);
+        $status = proc_close($process);
+        if ($status !== 0) {
+            fwrite(STDERR, $errors);
+        }
         $actual = implode('', $output);
         $output = [];
         if ($status !== 0 || $actual !== $case['expected']) {
