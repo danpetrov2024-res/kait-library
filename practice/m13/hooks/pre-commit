@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+command -v php >/dev/null || {
+    echo 'pre-commit: PHP CLI не найден в PATH.' >&2
+    exit 1
+}
+
+scratch=$(mktemp -d)
+trap 'rm -rf -- "$scratch"' EXIT
+git diff --cached --name-only --diff-filter=ACMRT -z -- '*.php' > "$scratch/paths"
+
+while IFS= read -r -d '' path; do
+    git show ":$path" > "$scratch/staged.php"
+    if ! php -l "$scratch/staged.php"; then
+        printf 'pre-commit: ошибка синтаксиса в индексированном файле %q\n' "$path" >&2
+        exit 1
+    fi
+    printf 'pre-commit: %q — OK\n' "$path"
+done < "$scratch/paths"
