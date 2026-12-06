@@ -2,7 +2,8 @@
     <h1>Регистрация читателя</h1>
     <form method="post" action="index.php?page=register" id="register-form">
         <label>ФИО
-            <input type="text" name="full_name" required maxlength="150" value="<?= e($_POST['full_name'] ?? '') ?>">
+            <input type="text" name="full_name" required maxlength="150"
+                   pattern=".*[^\x00\x09\x0B\x20].*" title="Введите ФИО" value="<?= e($_POST['full_name'] ?? '') ?>">
             <?php if (!empty($errors['full_name'])): ?><span class="field-error"><?= e($errors['full_name']) ?></span><?php endif; ?>
         </label>
         <label>Email
